@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dihk1ti3oa5fq"]
+
+[ext_resource type="Script" uid="uid://dtfxurg40558h" path="res://Scripts/camera_pivot.gd" id="1_vc0e5"]
+
+[node name="CameraPivot" type="Node3D" unique_id=1235036551]
+script = ExtResource("1_vc0e5")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=331040527]
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=178856235]

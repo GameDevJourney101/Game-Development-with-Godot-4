@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b61px4xg6i1xb"]
+
+[ext_resource type="Script" uid="uid://cahd4b1r2gbkn" path="res://Scripts/player_3d.gd" id="1_85mps"]
+[ext_resource type="PackedScene" uid="uid://dihk1ti3oa5fq" path="res://Scenes/camera_pivot.tscn" id="2_pll4t"]
+[ext_resource type="PackedScene" uid="uid://b10r11g0nh551" path="res://Assets/walk.glb" id="3_pll4t"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8ivqe"]
+
+[node name="Player3D" type="CharacterBody3D" unique_id=257952392]
+collision_layer = 2
+script = ExtResource("1_85mps")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1095089208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96251345, 0)
+shape = SubResource("CapsuleShape3D_8ivqe")
+
+[node name="CameraPivot" parent="." unique_id=1235036551 instance=ExtResource("2_pll4t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="walk" parent="." unique_id=1740973032 instance=ExtResource("3_pll4t")]
+transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 0, 0)
+
+[editable path="CameraPivot"]

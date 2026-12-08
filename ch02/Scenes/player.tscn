@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ct8xsqkhtvjby"]
+
+[ext_resource type="Script" uid="uid://bdklwa4otyqb7" path="res://Scripts/platformer_controller_2d.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://bi5uan484bi37" path="res://Assets/Tilesheets/tile_0080.png" id="2_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://ot3t1pjo1hjq" path="res://Assets/Tilesheets/tile_0079.png" id="2_vgqql"]
+[ext_resource type="Texture2D" uid="uid://cg6x58ihmecmu" path="res://Assets/Tilesheets/tile_0081.png" id="3_fkybt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ivqe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vgqql")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fkybt")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6t5aa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fkybt")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8ivqe"]
+radius = 8.0
+height = 24.0
+
+[node name="Player" type="CharacterBody2D" unique_id=431319619]
+script = ExtResource("1_cvnsp")
+max_speed = 120.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=7914190]
+sprite_frames = SubResource("SpriteFrames_8ivqe")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1842018641]
+shape = SubResource("CapsuleShape2D_8ivqe")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1740581806]
+process_callback = 0
+position_smoothing_enabled = true
+editor_draw_limits = true
